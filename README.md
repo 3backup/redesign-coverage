@@ -22,7 +22,7 @@ Both installations use the same files. [Codex skill discovery](https://developer
 
    > Review the room-booking redesign against requirements.md. Compare baseline.html with redesign.html. Report each requirement, the evidence in each version and the outcome for a visitor.
 
-3. Compare the result with the [example report](examples/room-booking/report.md). For another run, use `control.html` as the candidate. Give the agent only the skill, requirements and the two versions selected for comparison.
+3. Compare the result with the [example report](examples/room-booking/report.md). For another run, use `control.html` as the candidate. Give the agent only the skill, requirements and the two versions selected for comparison. The control passes when all four requirements are preserved, including changing the date under Reservation details.
 
 The demo works by opening the HTML files directly. Each file uses its own synthetic reservation data, clears edits on reload and makes no network requests. There is no account or Figma setup.
 

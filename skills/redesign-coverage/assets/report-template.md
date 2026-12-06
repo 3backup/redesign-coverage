@@ -4,7 +4,7 @@ Identify the baseline and candidate versions, the source of the requirements, th
 
 | Requirement ID and outcome | Baseline evidence | Candidate evidence | Verdict | Verification method |
 | --- | --- | --- | --- | --- |
-| … | … | … | Preserved / Missing / Approved change / Unverified | Interaction / source / static design |
+| … | … | … | Preserved / Missing / Approved change / Pre-existing gap / Unverified | Interaction / source / static design |
 
 ## Follow-up
 
