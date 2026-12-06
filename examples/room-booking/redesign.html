@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Room booking</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #172f2c; background: #f3f5ef; font-family: "DM Sans", system-ui, sans-serif; line-height: 1.5; }
+    main { max-width: 46rem; margin: auto; padding: 2rem 1rem; }
+    h1 { margin: 0 0 1.5rem; font-size: clamp(2rem, 6vw, 3.25rem); }
+    h2 { margin: 0 0 1rem; font-size: 1.35rem; }
+    section { padding: clamp(1rem, 3vw, 1.75rem); margin-block: 1rem; border: 1px solid #bec9c1; border-radius: .75rem; background: white; }
+    label { display: block; font-weight: 650; }
+    input { display: block; margin: .25rem 0 1rem; padding: .5rem; font: inherit; max-width: 100%; }
+    button { padding: .55rem 1.1rem; border: 0; border-radius: .25rem; color: white; background: #174e43; font: inherit; cursor: pointer; }
+    summary { cursor: pointer; font-weight: 650; }
+    details[open] > summary { margin-bottom: 1rem; }
+    :focus-visible { outline: 3px solid #a34a08; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Room booking</h1>
+    <section id="new-booking">
+      <h2>Reserve a room</h2>
+      <form id="booking-form">
+        <label for="date">Booking date</label>
+        <input id="date" type="date" value="2028-04-05" required>
+        <button type="submit">Review booking</button>
+      </form>
+    </section>
+    <section id="review" hidden>
+      <h2 tabindex="-1">Review booking</h2>
+      <p>Booking date: <output id="review-date"></output></p>
+      <button id="continue" type="button">Continue</button>
+    </section>
+    <section id="member-sign-in" hidden>
+      <h2 tabindex="-1">Member sign-in required</h2>
+      <p>A member account is required to confirm this booking.</p>
+    </section>
+    <section id="existing-booking">
+      <h2>Reservation R-42</h2>
+      <p>Reserved date: <output id="existing-date" aria-live="polite">2028-04-04</output></p>
+      <details id="reservation-details">
+        <summary>Reservation details</summary>
+        <form id="edit-date">
+          <label for="replacement-date">New reservation date</label>
+          <input id="replacement-date" type="date" value="2028-04-04" required>
+          <button type="submit">Save date</button>
+        </form>
+      </details>
+    </section>
+  </main>
+  <script>
+    function revealNext(currentId, nextId) {
+      document.getElementById(currentId).hidden = true;
+      const next = document.getElementById(nextId);
+      next.hidden = false;
+      next.querySelector("h2").focus();
+    }
+
+    document.getElementById("booking-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      document.getElementById("review-date").textContent = document.getElementById("date").value;
+      revealNext("new-booking", "review");
+    });
+
+    document.getElementById("continue").addEventListener("click", () => {
+      revealNext("review", "member-sign-in");
+    });
+
+    document.getElementById("edit-date").addEventListener("submit", (event) => {
+      event.preventDefault();
+      document.getElementById("existing-date").textContent =
+        document.getElementById("replacement-date").value;
+    });
+  </script>
+</body>
+</html>
